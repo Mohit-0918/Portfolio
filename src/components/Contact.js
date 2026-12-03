@@ -18,7 +18,6 @@ const [formDetails, setFormDetails] = useState(formInitialDetails);
 const [buttonText, setButtonText] = useState('Send');
 const [status, setStatus] = useState({});
 
-// Add this useEffect to auto-clear status after 5 seconds
 useEffect(() => {
   if (status.message) {
     const timer = setTimeout(() => setStatus({}), 5000);
@@ -70,10 +69,10 @@ try {
     });
 
     setButtonText("Send");
-    const result = await response.json();
-    setFormDetails(formInitialDetails);
+    const result = await response.json().catch(() => ({}));
 
     if (response.ok) {
+    setFormDetails(formInitialDetails);
     setStatus({ success: true, message: 'Message sent successfully.' });
     } else {
     setStatus({ success: false, message: result.message || 'Something went wrong, please try again later.' });
@@ -99,30 +98,32 @@ return (
         <TrackVisibility>
             {({ isVisible }) =>
             <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
-                <h2>Get In Touch</h2>
+                <p className="section-eyebrow">LET'S TALK</p>
+                <h2>Get in touch</h2>
+                <p className="contact-intro">Have a question about SAP, enterprise applications, or applied AI? Send me a message.</p>
                 <form onSubmit={handleSubmit}>
                 <Row>
                     <Col size={12} sm={6} className="px-1">
-                    <input type="text" value={formDetails.firstName} placeholder="First Name" onChange={(e) => onFormUpdate('firstName', e.target.value)} />
+                    <input type="text" value={formDetails.firstName} placeholder="First Name" aria-label="First name" autoComplete="given-name" required onChange={(e) => onFormUpdate('firstName', e.target.value)} />
                     </Col>
                     <Col size={12} sm={6} className="px-1">
-                    <input type="text" value={formDetails.lastName} placeholder="Last Name" onChange={(e) => onFormUpdate('lastName', e.target.value)} />
+                    <input type="text" value={formDetails.lastName} placeholder="Last Name" aria-label="Last name" autoComplete="family-name" required onChange={(e) => onFormUpdate('lastName', e.target.value)} />
                     </Col>
                     <Col size={12} sm={6} className="px-1">
-                    <input type="email" value={formDetails.email} placeholder="Email Address" onChange={(e) => onFormUpdate('email', e.target.value)} />
+                    <input type="email" value={formDetails.email} placeholder="Email Address" aria-label="Email address" autoComplete="email" required onChange={(e) => onFormUpdate('email', e.target.value)} />
                     </Col>
                     <Col size={12} sm={6} className="px-1">
-                    <input type="tel" value={formDetails.phone} placeholder="Phone No." onChange={(e) => onFormUpdate('phone', e.target.value)} />
+                    <input type="tel" value={formDetails.phone} placeholder="Phone No." aria-label="Phone number" autoComplete="tel" required onChange={(e) => onFormUpdate('phone', e.target.value)} />
                     </Col>
                     <Col size={12} className="px-1">
-                    <textarea rows="6" value={formDetails.message} placeholder="Message" onChange={(e) => onFormUpdate('message', e.target.value)}></textarea>
-                    <button type="submit"><span>{buttonText}</span></button>
+                    <textarea rows="6" value={formDetails.message} placeholder="Message" aria-label="Message" required onChange={(e) => onFormUpdate('message', e.target.value)}></textarea>
+                    <button type="submit" disabled={buttonText === 'Sending...'}><span>{buttonText}</span></button>
                     </Col>
                 </Row>
                 {
                     status.message &&
                     <Col>
-                        <div className={`contact-status-message ${status.success ? "success" : "error"}`}>
+                        <div className={`contact-status-message ${status.success ? "success" : "error"}`} role="status" aria-live="polite">
                           {status.success ? (
                             <span className="contact-status-icon" role="img" aria-label="Success checkmark">
                               ✔️

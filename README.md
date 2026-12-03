@@ -1,123 +1,47 @@
-# Portfolio
+# Mohit Sharma Portfolio
 
-## Overview
+A single-page portfolio for an SAP techno-functional consultant and software engineer with 2+ years of experience across SAP Quality Management, applied AI, and enterprise application development.
 
-This is a personal portfolio project built with React, Node.js, and Firebase. It showcases skills, projects, and contact information, and is designed for easy customization and deployment.
+## Portfolio focus
 
----
+- SAP QM build and Application Management Services work involving work orders and notifications.
+- Intermediate ABAP, BAdI enhancements, and RESTful ABAP.
+- AI agents built for a custom SAP QM domain, with model capabilities matched to business use cases.
+- Angular and Node.js applications for transport and shipment workflows, using purchase-order data from SAP.
+- AWS and Jenkins in the application delivery toolkit.
 
-## Directory Structure
+The portfolio distinguishes professional experience areas from independent projects. Company names, dates, and outcome metrics are intentionally not stated until verified details are available.
 
-```text
-Portfolio/
-├── apphosting.yaml         # Firebase/Cloud Run backend config
-├── firebase.json           # Firebase hosting config
-├── package.json            # Project dependencies and scripts
-├── README.md               # Project documentation (this file)
-├── Server.js               # Express server for contact form (email)
-├── build/                  # Production build output
-│   ├── asset-manifest.json # Asset mapping for build
-│   ├── ...                 # Static build files (HTML, JS, CSS, images, etc.)
-│   ├── data/               # Build-time copies of dynamic text
-│   └── static/             # Bundled static assets (css, js, media)
-├── public/                 # Public static assets
-│   ├── index.html          # Main HTML template
-│   ├── data/               # Text files for dynamic banner content
-│   └── ...                 # Images, manifest, favicon, etc.
-├── src/                    # Source code
-│   ├── App.js              # Main React app component
-│   ├── App.test.js         # App test (Jest/RTL)
-│   ├── index.js            # React entry point
-│   ├── index.css           # Global styles
-│   ├── logo.svg            # Sample logo
-│   ├── reportWebVitals.js  # Web Vitals reporting
-│   ├── setupTests.js       # Jest setup
-│   ├── assets/             # Fonts and images
-│   ├── components/         # React components
-│   │   ├── Banner.js       # Banner/intro section
-│   │   ├── Contact.js      # Contact form section
-│   │   ├── NavBar.js       # Navigation bar
-│   │   ├── ProjectCard.js  # Project card component
-│   │   ├── Projects.js     # Projects section
-│   │   ├── Skills.js       # Skills section
-│   │   └── StatsBanner.js  # Stats display
-│   ├── CSS/                # Component-specific CSS
-│   └── data/               # (Legacy) text files for banner
-└── ...
+## Run locally
+
+Requirements: Node.js and npm.
+
+```sh
+npm install
+npm start
 ```
 
----
+Create a production build with:
 
-## Key Files and Folders
-
-- **apphosting.yaml**: Configures backend deployment for Firebase/Cloud Run.
-- **firebase.json**: Firebase hosting settings and rewrites.
-- **Server.js**: Express server for handling contact form submissions via nodemailer (uses environment variables for credentials).
-- **build/**: Output of `npm run build`, ready for deployment.
-- **public/**: Static files served directly, including `index.html` and dynamic text for the banner.
-- **src/**: All React source code, assets, and styles.
-  - **components/**: Modular React components for each section of the portfolio.
-  - **assets/**: Fonts and images used in the UI.
-  - **CSS/**: CSS files for each component.
-  - **data/**: (Legacy) text files, not used in production.
-
----
-
-## Main Features
-
-- **Responsive Design**: Adapts to all screen sizes using Bootstrap.
-- **Dynamic Banner**: Banner text and description are loaded from `public/data/toRotate.txt` and `public/data/description.txt`.
-- **Skills & Projects**: Easily editable in `src/components/Skills.js` and `src/components/Projects.js`.
-- **Contact Form**: Sends email using Express backend (`Server.js`) and nodemailer. Requires `.env` file with `EMAIL_USER` and `EMAIL_PASS`.
-- **Firebase Hosting**: Ready for deployment to Firebase or any static hosting provider.
-
----
-
-## Scripts
-
-- `npm start` — Start development server
-- `npm run build` — Build for production
-- `npm test` — Run tests
-- `npm run deploy` — Build and deploy to Firebase
-
----
-
-## Customization
-
-- **Update Skills/Projects**: Edit `src/components/Skills.js` and `src/components/Projects.js`.
-- **Banner Text**: Edit `public/data/toRotate.txt` and `public/data/description.txt`.
-- **Images/Logos**: Replace files in `public/` or `src/assets/img/`.
-- **Contact Email**: Set up `.env` with your email credentials for nodemailer.
-
----
-
-## Deployment
-
-1. Build the project:
-
-   ```powershell
-   npm run build
-   ```
-
-2. Deploy the `build/` folder to Firebase, Netlify, Vercel, or your preferred static host.
-
----
-
-## Example .env for Email (not committed to repo)
-
-```env
-EMAIL_USER=your-email@example.com
-EMAIL_PASS=your-email-password
+```sh
+npm run build
 ```
 
----
+Run the test suite with:
 
-## License
+```sh
+npm test -- --watchAll=false
+```
 
-MIT License
+## Main source files
 
----
+- `src/components/Banner.js` contains the professional introduction.
+- `src/components/Experience.js` summarizes SAP QM, AI-agent, and logistics work.
+- `src/components/Skills.js` groups core skills by application area.
+- `src/components/Projects.js` lists independent projects.
+- `src/components/Contact.js` contains the contact form.
+- `src/CSS/Portfolio.css` defines the portfolio-wide visual system and responsive rules.
 
-## Credits
+## Contact configuration
 
-- Built with [React](https://reactjs.org/), [Bootstrap](https://getbootstrap.com/), [Nodemailer](https://nodemailer.com/), and [Firebase](https://firebase.google.com/).
+The browser form currently posts to the hosted service configured in `src/components/Contact.js`. `Server.js` is a separate Express/Nodemailer endpoint and requires `EMAIL_USER` and `EMAIL_PASS` environment variables; its `/Contact` route is not currently the endpoint used by the browser form.

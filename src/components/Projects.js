@@ -5,7 +5,6 @@ import projImg1 from "../assets/img/project-img9.jpg"
 import projImg2 from "../assets/img/project-img5.png"
 import projImg3 from "../assets/img/project-img6.png"
 import projImg4 from "../assets/img/project-img7.png"
-import projImg5 from "../assets/img/project-img8.jpg"
 import colorSharp2 from "../assets/img/color-sharp2.png"
 export const Projects=()=>{
     const projects = [
@@ -28,14 +27,8 @@ export const Projects=()=>{
             githubUrl: "https://github.com/Mohit-0918/Library_Management_Software",
         },
         {
-            title: "Emotion Detection",
-            description: "A tool that detects human emotions using facial expression analysis.",
-            imgUrl: projImg5,
-            githubUrl: "https://github.com/Mohit-0918/AURA",
-        },
-        {
             title: "Ganpati Grid",
-            description: "A platform to mange the project tasks for college students.",
+            description: "A platform to manage project tasks for college students.",
             imgUrl: projImg2,
             githubUrl: "https://github.com/Mohit-0918/Ganpati-Grid",
         },
@@ -46,8 +39,11 @@ export const Projects=()=>{
             <Container>
                 <Row>
                     <Col>
-                    <h2>Projects</h2>
-                    <p></p>
+                    <div className="section-heading">
+                        <p className="section-eyebrow">INDEPENDENT WORK</p>
+                        <h2>Selected projects</h2>
+                        <p>Personal and learning projects that complement my professional work across enterprise software and AI.</p>
+                    </div>
                     <Row className='g-4 mt-3'>
                     { projects.map((project, index) => {
                             return (

@@ -4,20 +4,16 @@ import { Col } from "react-bootstrap";
 export const ProjectCard = ({ title, description, imgUrl, githubUrl }) => {
     return (
         <Col sm={6} md={4}>
-            <a 
-                href={githubUrl} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                style={{ textDecoration: 'none', color: 'inherit' }}
-            >
-                <div className="proj-imgbx">
-                    <img src={imgUrl} alt={title} />
-                    <div className="proj-txtx">
-                        <h4>{title}</h4>
-                        <span>{description}</span>
+            <article className="project-card">
+                <a href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${title}`}>
+                    <div className="proj-imgbx"><img src={imgUrl} alt="" /></div>
+                    <div className="project-card-copy">
+                        <h3>{title}</h3>
+                        <p>{description}</p>
+                        <span className="project-card-link">View project <span aria-hidden="true">↗</span></span>
                     </div>
-                </div>
-            </a>
+                </a>
+            </article>
         </Col>
     );
 };

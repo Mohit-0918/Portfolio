@@ -1,10 +1,10 @@
 import React from "react";
 
 const stats = [
-  { value: "1", label: "Years of experience" },
-  { value: "7", label: "Projects completed" },
-  { value: "8", label: "Technologies mastered" },
-  { value: "200", label: "Code commits" },
+  { value: "2+ years", label: "Professional experience" },
+  { value: "SAP QM", label: "Functional and technical" },
+  { value: "AI agents", label: "Custom domain workflows" },
+  { value: "Angular + Node.js", label: "Application development" },
 ];
 
 export default function StatsBanner() {
